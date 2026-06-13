@@ -213,13 +213,7 @@ class CronRunner:
         max_attempts = task["retries"] + 1
 
         for attempt in range(1, max_attempts + 1):
-            row_id = self.store.start_run(task["name"], attempt=attempt, run_id=run_id)
-            if attempt == 1:
-                # Capture the run_id from the first attempt for grouping
-                row = self.store.conn.execute(
-                    "SELECT run_id FROM runs WHERE id=?", (row_id,)
-                ).fetchone()
-                run_id = row["run_id"]
+            row_id, run_id = self.store.start_run(task["name"], attempt=attempt, run_id=run_id)
 
             ts = datetime.now(timezone.utc).strftime("%H:%M:%S")
             print(f"[{ts}] {task['name']} (attempt {attempt}/{max_attempts})")

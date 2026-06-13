@@ -62,7 +62,7 @@ class RunStore:
         self.conn.commit()
 
     def start_run(self, task_name, attempt=1, run_id=None):
-        """Begin a run; returns the row id."""
+        """Begin a run; returns (row_id, run_id)."""
         if run_id is None:
             run_id = uuid.uuid4().hex[:12]
         now = datetime.now(timezone.utc).isoformat()
@@ -71,7 +71,7 @@ class RunStore:
             (task_name, now, "running", attempt, run_id),
         )
         self.conn.commit()
-        return cur.lastrowid
+        return cur.lastrowid, run_id
 
     def finish_run(self, row_id, status, exit_code, output=""):
         """Mark a run as completed, failed, or timed out."""

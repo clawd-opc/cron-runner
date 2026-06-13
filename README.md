@@ -64,7 +64,7 @@ tasks:
     command: find /tmp -mtime +7 -delete
 
   - name: health-check
-    schedule: "*/5 * * * *"          # 每5分钟
+    schedule: "0,5,10,15,20,25,30,35,40,45,50,55 * * * *"  # 每5分钟（逗号枚举）
     command: curl -f http://localhost:8000/health
 ```
 

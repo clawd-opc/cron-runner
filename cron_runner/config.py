@@ -15,7 +15,7 @@ If PyYAML is not installed, falls back to JSON (same structure).
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def load_config(path):
@@ -51,8 +51,8 @@ def _has_yaml():
 
 
 def _try_yaml(raw, path):
-    import yaml
     try:
+        import yaml
         return yaml.safe_load(raw)
     except ImportError:
         raise RuntimeError(
@@ -111,4 +111,4 @@ def _validate(data, path):
 
         validated.append(entry)
 
-    return {"tasks": validated, "source": path, "loaded_at": datetime.utcnow().isoformat()}
+    return {"tasks": validated, "source": path, "loaded_at": datetime.now(timezone.utc).isoformat()}
